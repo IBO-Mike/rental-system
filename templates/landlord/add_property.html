@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}发布新房源 - 房东中心{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h2 class="mb-4">发布新房源</h2>
+
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <!-- 基本信息 -->
+                        <h5 class="mb-3">基本信息</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.title.label(class="form-label") }}
+                                {% if form.title.errors %}
+                                    {{ form.title(class="form-control is-invalid") }}
+                                    <div class="invalid-feedback">{{ form.title.errors[0] }}</div>
+                                {% else %}
+                                    {{ form.title(class="form-control") }}
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.address.label(class="form-label") }}
+                                {% if form.address.errors %}
+                                    {{ form.address(class="form-control is-invalid") }}
+                                {% else %}
+                                    {{ form.address(class="form-control") }}
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.district.label(class="form-label") }}
+                                {{ form.district(class="form-control") }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.property_type.label(class="form-label") }}
+                                {{ form.property_type(class="form-select") }}
+                            </div>
+                        </div>
+
+                        <!-- 房源详情 -->
+                        <h5 class="mb-3 mt-4">房源详情</h5>
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                {{ form.rooms.label(class="form-label") }}
+                                {{ form.rooms(class="form-control") }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form.halls.label(class="form-label") }}
+                                {{ form.halls(class="form-control") }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form.bathrooms.label(class="form-label") }}
+                                {{ form.bathrooms(class="form-control") }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form.area.label(class="form-label") }}
+                                {{ form.area(class="form-control") }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                {{ form.floor.label(class="form-label") }}
+                                {{ form.floor(class="form-control") }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form.total_floors.label(class="form-label") }}
+                                {{ form.total_floors(class="form-control") }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form.decoration.label(class="form-label") }}
+                                {{ form.decoration(class="form-select") }}
+                            </div>
+                        </div>
+
+                        <!-- 价格和押金 -->
+                        <h5 class="mb-3 mt-4">价格信息</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.price.label(class="form-label") }}
+                                {{ form.price(class="form-control") }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.deposit.label(class="form-label") }}
+                                {{ form.deposit(class="form-control") }}
+                            </div>
+                        </div>
+
+                        <!-- 描述 -->
+                        <div class="mb-3">
+                            {{ form.description.label(class="form-label") }}
+                            {{ form.description(class="form-control", rows="4") }}
+                        </div>
+
+                        <!-- 设施 -->
+                        <div class="mb-3">
+                            {{ form.facilities.label(class="form-label") }}
+                            <div>
+                                {% for choice in form.facilities %}
+                                <div class="form-check form-check-inline">
+                                    {{ choice }}
+                                    {{ choice.label(class="form-check-label") }}
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- 状态 -->
+                        <div class="mb-3">
+                            {{ form.status.label(class="form-label") }}
+                            {{ form.status(class="form-select") }}
+                        </div>
+
+                        <!-- 提交按钮 -->
+                        <div class="mt-4">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                            <a href="{{ url_for('landlord.properties') }}" class="btn btn-secondary btn-lg">取消</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

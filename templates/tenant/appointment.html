@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}预约看房 - 租客中心{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">预约看房</h3>
+
+                    <div class="alert alert-info mb-4">
+                        <strong>房源:</strong> {{ property.title }}<br>
+                        <strong>地址:</strong> {{ property.address }}<br>
+                        <strong>户型:</strong> {{ property.get_room_format() }}
+                    </div>
+
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            {{ form.preferred_time.label(class="form-label") }}
+                            {% if form.preferred_time.errors %}
+                                {{ form.preferred_time(class="form-control is-invalid") }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.preferred_time.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.preferred_time(class="form-control") }}
+                            {% endif %}
+                            <small class="form-text text-muted">请选择您方便的看房时间</small>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.message.label(class="form-label") }}
+                            {% if form.message.errors %}
+                                {{ form.message(class="form-control is-invalid", rows="4") }}
+                            {% else %}
+                                {{ form.message(class="form-control", rows="4") }}
+                            {% endif %}
+                            <small class="form-text text-muted">您可以在这里提出任何问题或备注</small>
+                        </div>
+
+                        <div class="mt-4">
+                            {{ form.submit(class="btn btn-success btn-lg") }}
+                            <a href="{{ url_for('common.property_detail', property_id=property.id) }}" class="btn btn-secondary btn-lg">取消</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
